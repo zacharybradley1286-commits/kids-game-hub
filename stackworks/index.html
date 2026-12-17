@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee9df">
+  <meta name="description" content="Stack falling pieces, clear rows, and charge a Sweep in Stackworks.">
+  <title>Stackworks | Game Hub</title>
+  <link rel="stylesheet" href="./stackworks.css">
+  <script type="module" src="./stackworks.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../index.html"><span aria-hidden="true">←</span> Game Hub</a>
+    <button type="button" class="small-button" id="pause" disabled>Pause</button>
+  </header>
+
+  <main class="cabinet">
+    <header class="nameplate">
+      <span class="stamp" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <div><h1>Stackworks</h1><p>Stack pieces. Clear rows. Keep the chute open.</p></div>
+    </header>
+
+    <div class="cabinet-body" aria-label="Stackworks game">
+      <aside class="instruments" aria-label="Game stats">
+        <dl class="scoreboard">
+          <div class="main-score"><dt>Score</dt><dd id="score">0</dd></div>
+          <div><dt>Best</dt><dd id="best">0</dd></div>
+          <div><dt>Rows</dt><dd id="rows">0</dd></div>
+          <div><dt>Level</dt><dd id="level">1</dd></div>
+        </dl>
+        <section class="next-panel" aria-label="Next piece">
+          <h2>Next piece</h2>
+          <canvas id="next-piece" width="124" height="88" role="img" aria-label="Next piece preview"></canvas>
+        </section>
+      </aside>
+
+      <section class="playfield" aria-label="Stackworks playfield">
+        <div class="board-frame" id="board-frame">
+          <canvas id="board" width="330" height="540" tabindex="0" aria-label="Game board" aria-describedby="control-list"></canvas>
+          <div class="curtain" id="curtain">
+            <div class="curtain-card">
+              <h2 id="game-title">Ready to stack?</h2>
+              <p id="game-description">Fill a row all the way across to clear it.</p>
+              <button type="button" class="action-button" id="start">Start game</button>
+            </div>
+          </div>
+        </div>
+        <div class="touch-controls" aria-label="Play controls">
+          <button type="button" data-move="left" aria-label="Move left">←</button>
+          <button type="button" data-move="soft" aria-label="Move down">↓</button>
+          <button type="button" data-move="right" aria-label="Move right">→</button>
+          <button type="button" data-move="rotate" aria-label="Rotate piece">↻</button>
+          <button type="button" data-move="drop" aria-label="Drop piece">Drop</button>
+        </div>
+      </section>
+
+      <aside class="guide" aria-label="Sweep and controls">
+        <section class="sweep-panel">
+          <h2>Sweep</h2>
+          <div class="charge" id="charge" role="meter" aria-label="Sweep charge" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><i></i><i></i><i></i><i></i></div>
+          <p id="sweep-hint">Clear four rows to charge. Sweep removes the lowest occupied row.</p>
+          <button type="button" id="sweep" class="small-button" disabled>Use Sweep <kbd>C</kbd></button>
+        </section>
+        <details class="keyboard" open>
+          <summary>Keyboard</summary>
+          <dl id="control-list">
+            <div><dt>Move</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+            <div><dt>Rotate</dt><dd><kbd>↑</kbd> <kbd>Z</kbd></dd></div>
+            <div><dt>Lower</dt><dd><kbd>↓</kbd></dd></div>
+            <div><dt>Drop</dt><dd><kbd>Space</kbd></dd></div>
+            <div><dt>Pause</dt><dd><kbd>P</kbd></dd></div>
+          </dl>
+        </details>
+      </aside>
+    </div>
+    <p id="status" class="sr-only" aria-live="polite"></p>
+  </main>
+</body>
+</html>

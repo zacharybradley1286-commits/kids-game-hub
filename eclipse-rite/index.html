@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101117">
+  <meta name="description" content="A mystic arcade fighter. Choose your school, master its technique, and fight for the Eclipse Rite.">
+  <title>Eclipse Rite | Game Hub</title>
+  <link rel="icon" type="image/webp" href="./assets/cover.webp">
+  <link rel="stylesheet" href="./cabinet.css">
+  <script type="module" src="./cabinet.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="hub-link" href="../"><span aria-hidden="true">←</span> Game Hub</a>
+    <div class="top-brand" aria-hidden="true"><span class="emblem"></span> Eclipse Rite</div>
+    <div class="top-tools">
+      <button type="button" data-action="help">Controls</button>
+      <button type="button" data-action="mute" aria-pressed="false">Sound on</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <dialog id="controls-dialog" aria-labelledby="controls-title">
+    <div class="dialog-head">
+      <h2 id="controls-title">Controls</h2>
+      <form method="dialog"><button type="submit" class="secondary">Close</button></form>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Action</th><th>Player 1</th><th>Player 2</th><th>Gamepad</th></tr></thead>
+        <tbody>
+          <tr><th>Move</th><td>A / D</td><td>← / →</td><td>Stick or D-pad</td></tr>
+          <tr><th>Jump / Crouch</th><td>W / S</td><td>↑ / ↓</td><td>Up / Down</td></tr>
+          <tr><th>Punch</th><td>F</td><td>J</td><td>X / Square</td></tr>
+          <tr><th>Kick</th><td>G</td><td>K</td><td>A / Cross</td></tr>
+          <tr><th>Block</th><td>H</td><td>L</td><td>RB / R1</td></tr>
+          <tr><th>Simple special</th><td>R</td><td>I</td><td>Y / Triangle</td></tr>
+          <tr><th>Pause</th><td colspan="2">Esc</td><td>Start / Options</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Classic special.</strong> Tap down, then toward your opponent, then punch or kick.</p>
+    <p><strong>Signature finish.</strong> Press Punch when the finish prompt appears after a match win.</p>
+    <p class="muted">Press a button on your controller to connect it. In menus, use the D-pad, A / Cross to confirm, and B / Circle to go back.</p>
+  </dialog>
+</body>
+</html>
