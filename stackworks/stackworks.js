@@ -123,6 +123,7 @@ function displayScreen(mode) {
   screen = mode;
   lastTime = undefined;
   curtain.hidden = mode === 'playing';
+  start.disabled = mode === 'playing';
   pause.textContent = mode === 'paused' ? 'Resume' : 'Pause';
   pause.disabled = mode !== 'playing' && mode !== 'paused';
   movementButtons.forEach(button => { button.disabled = mode !== 'playing'; });
